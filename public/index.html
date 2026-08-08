@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Pecados — Plataforma</title>
+<style>
+:root{
+  --plat-bg:#0b0f16;
+  --plat-panel:#121826;
+  --plat-line:#232c3d;
+  --plat-accent:#ffb020;
+  --plat-accent2:#3ddad7;
+  --plat-text:#eef2f8;
+  --plat-mute:#8b96ac;
+
+  --biz-bg:#160a0d;
+  --biz-panel:#1e1114;
+  --biz-panel2:#241417;
+  --biz-line:#3a2126;
+  --biz-red:#ff2e51;
+  --biz-amber:#ffb020;
+  --biz-teal:#00e5c7;
+  --biz-text:#f6ece3;
+  --biz-mute:#b89a92;
+
+  --ok:#2fd66b;
+  --warn:#ffb020;
+  --bad:#ff4d5e;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--plat-bg);
+  color:var(--plat-text);
+  min-height:100vh;
+  transition:background .3s ease;
+}
+body.mode-business{background:var(--biz-bg);color:var(--biz-text);}
+
+.display{
+  font-family:Impact,'Arial Narrow Bold','Haettenschweiler',sans-serif;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+}
+
+/* ---------- layout shells ---------- */
+.screen{min-height:100vh;display:flex;flex-direction:column;}
+.center-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+
+.card{
+  background:var(--plat-panel);
+  border:1px solid var(--plat-line);
+  border-radius:var(--radius);
+  padding:28px;
+}
+body.mode-business .card{background:var(--biz-panel);border-color:var(--biz-line);}
+
+.brand-mark{
+  display:flex;align-items:center;gap:12px;margin-bottom:22px;
+}
+.brand-mark .flame{
+  width:38px;height:38px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--biz-amber), var(--biz-red) 70%);
+  box-shadow:0 0 18px 2px var(--biz-red);
+  flex:none;
+}
+.brand-mark h1{
+  font-size:26px;margin:0;color:var(--biz-red);
+  text-shadow:0 0 10px rgba(255,46,81,.55), 0 0 2px #fff;
+}
+.brand-mark span.sub{display:block;font-size:11px;color:var(--biz-mute);letter-spacing:1px;font-family:inherit;text-transform:none;}
+
+.plat-mark{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+.plat-mark .dot{width:10px;height:10px;border-radius:50%;background:var(--plat-accent2);box-shadow:0 0 10px var(--plat-accent2);}
+.plat-mark h1{font-size:20px;margin:0;color:var(--plat-text);letter-spacing:1px;}
+.plat-mark span.sub{display:block;font-size:11px;color:var(--plat-mute);text-transform:none;font-family:inherit;}
+
+label{font-size:12px;color:var(--plat-mute);display:block;margin:12px 0 4px;}
+body.mode-business label{color:var(--biz-mute);}
+input,select{
+  width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--plat-line);
+  background:#0d1320;color:var(--plat-text);font-size:15px;outline:none;
+}
+input:focus,select:focus{border-color:var(--plat-accent2);}
+body.mode-business input,body.mode-business select{background:#120a0c;border-color:var(--biz-line);color:var(--biz-text);}
+body.mode-business input:focus{border-color:var(--biz-amber);}
+
+button{
+  cursor:pointer;border:none;border-radius:9px;font-size:14px;font-weight:600;
+  padding:11px 16px;transition:transform .12s ease, filter .12s ease;
+}
+button:active{transform:scale(.97);}
+.btn-primary{background:var(--plat-accent2);color:#04201f;}
+.btn-primary:hover{filter:brightness(1.08);}
+body.mode-business .btn-primary{background:linear-gradient(135deg,var(--biz-red),#ff6a3d);color:#fff;box-shadow:0 4px 16px rgba(255,46,81,.35);}
+.btn-ghost{background:transparent;color:var(--plat-mute);border:1px solid var(--plat-line);}
+body.mode-business .btn-ghost{color:var(--biz-mute);border-color:var(--biz-line);}
+.btn-sm{padding:7px 11px;font-size:12px;border-radius:7px;}
+.btn-danger{background:var(--bad);color:#fff;}
+.btn-warn{background:var(--warn);color:#1a1200;}
+.btn-ok{background:var(--ok);color:#04210f;}
+.btn-block{width:100%;}
+.err{color:var(--bad);font-size:13px;margin-top:10px;min-height:16px;}
+.hint{color:var(--plat-mute);font-size:12px;margin-top:14px;line-height:1.5;}
+body.mode-business .hint{color:var(--biz-mute);}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px;border-bottom:1px solid var(--plat-line);background:var(--plat-panel);
+  position:sticky;top:0;z-index:5;
+}
+body.mode-business .topbar{background:var(--biz-panel);border-color:var(--biz-line);}
+.topbar .who{font-size:13px;color:var(--plat-mute);}
+body.mode-business .topbar .who{color:var(--biz-mute);}
+.tag{display:inline-block;padding:2px 9px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.4px;}
+.tag-active{background:rgba(47,214,107,.15);color:var(--ok);}
+.tag-suspended{background:rgba(255,77,94,.15);color:var(--bad);}
+
+.tabs{display:flex;gap:6px;padding:10px 22px 0;border-bottom:1px solid var(--plat-line);flex-wrap:wrap;}
+body.mode-business .tabs{border-color:var(--biz-line);}
+.tab{padding:10px 16px;border-radius:9px 9px 0 0;font-size:13px;font-weight:600;color:var(--plat-mute);cursor:pointer;}
+.tab.active{color:var(--plat-text);background:var(--plat-bg);border:1px solid var(--plat-line);border-bottom:none;}
+body.mode-business .tab{color:var(--biz-mute);}
+body.mode-business .tab.active{color:var(--biz-text);background:var(--biz-bg);border-color:var(--biz-line);}
+
+.content{flex:1;padding:22px;max-width:1180px;width:100%;margin:0 auto;}
+
+/* ---------- grids ---------- */
+.grid{display:grid;gap:14px;}
+.grid-tables{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}
+.table-tile{
+  border-radius:var(--radius);padding:16px;border:1px solid var(--plat-line);
+  background:var(--plat-panel);cursor:pointer;transition:transform .12s ease;
+}
+.table-tile:hover{transform:translateY(-2px);}
+body.mode-business .table-tile{background:var(--biz-panel);border-color:var(--biz-line);}
+.table-tile.free{border-color:rgba(47,214,107,.4);}
+.table-tile.occupied{border-color:var(--biz-red);box-shadow:0 0 0 1px rgba(255,46,81,.25) inset;}
+.table-tile .num{font-size:26px;font-weight:800;}
+.table-tile .status{font-size:11px;margin-top:4px;color:var(--plat-mute);}
+body.mode-business .table-tile .status{color:var(--biz-mute);}
+.table-tile .total{font-size:15px;margin-top:8px;font-weight:700;color:var(--biz-amber);}
+
+.list{display:flex;flex-direction:column;gap:10px;}
+.row-card{
+  border:1px solid var(--plat-line);background:var(--plat-panel);border-radius:12px;
+  padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+body.mode-business .row-card{background:var(--biz-panel);border-color:var(--biz-line);}
+.row-card .meta{font-size:12px;color:var(--plat-mute);}
+body.mode-business .row-card .meta{color:var(--biz-mute);}
+.pill{padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700;}
+.pill-pendiente{background:rgba(255,176,32,.16);color:var(--warn);}
+.pill-preparacion{background:rgba(61,218,215,.16);color:#3ddad7;}
+.pill-listo{background:rgba(47,214,107,.16);color:var(--ok);}
+.pill-entregado{background:rgba(139,150,172,.18);color:#c8cede;}
+.pill-pagado{background:rgba(47,214,107,.25);color:var(--ok);}
+
+h2.section-title{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--plat-mute);margin:0 0 14px;}
+body.mode-business h2.section-title{color:var(--biz-mute);}
+
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+  background:#101826;border:1px solid var(--plat-line);color:var(--plat-text);
+  padding:12px 20px;border-radius:10px;font-size:13px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px);}
+body.mode-business .toast{background:var(--biz-panel2);border-color:var(--biz-line);}
+
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px;}
+.modal{background:var(--plat-panel);border:1px solid var(--plat-line);border-radius:var(--radius);padding:24px;max-width:440px;width:100%;max-height:85vh;overflow:auto;}
+body.mode-business .modal{background:var(--biz-panel);border-color:var(--biz-line);}
+
+.link{background:none;border:none;color:var(--plat-accent2);font-size:12px;text-decoration:underline;cursor:pointer;padding:0;}
+body.mode-business .link{color:var(--biz-amber);}
+
+.empty{padding:40px 20px;text-align:center;color:var(--plat-mute);font-size:13px;}
+body.mode-business .empty{color:var(--biz-mute);}
+
+.item-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--plat-line);}
+body.mode-business .item-row{border-color:var(--biz-line);}
+.qty-btn{width:28px;height:28px;border-radius:7px;background:var(--plat-line);color:var(--plat-text);font-size:16px;}
+body.mode-business .qty-btn{background:var(--biz-line);color:var(--biz-text);}
+
+.menu-card{border:1px solid var(--biz-line);background:var(--biz-panel);border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.stat-box{background:var(--plat-panel);border:1px solid var(--plat-line);border-radius:12px;padding:16px;}
+body.mode-business .stat-box{background:var(--biz-panel);border-color:var(--biz-line);}
+.stat-box .n{font-size:24px;font-weight:800;}
+.stat-box .l{font-size:11px;color:var(--plat-mute);}
+body.mode-business .stat-box .l{color:var(--biz-mute);}
+.low{color:var(--bad);font-weight:700;}
+
+@media(max-width:640px){.content{padding:14px;}.topbar{padding:12px 14px;flex-wrap:wrap;gap:8px;}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+/* ============================================================
+   ALMACENAMIENTO
+   ============================================================ */
+/* Capa de almacenamiento: habla con el servidor real (base de datos
+   compartida). MEM es solo una caché rápida en esta pestaña. */
+const MEM = {};
+
+async function sget(key){
+  if(key in MEM) return MEM[key];
+  return sgetFresh(key);
+}
+async function sgetFresh(key){
+  try{
+    const r = await fetch('/api/kv/'+encodeURIComponent(key));
+    if(r.status===404) return (key in MEM) ? MEM[key] : null;
+    const data = await r.json();
+    MEM[key] = data.value;
+    return data.value;
+  }catch(e){ return (key in MEM) ? MEM[key] : null; }
+}
+async function sset(key, value){
+  MEM[key] = value; // se ve de inmediato en esta pestaña
+  try{
+    await fetch('/api/kv/'+encodeURIComponent(key), {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({value})
+    });
+  }catch(e){ console.error('error de conexión con el servidor', e); }
+}
+
+const uid = () => Math.random().toString(36).slice(2,9);
+const money = n => '$' + Number(n||0).toLocaleString('es-CO');
+const todayStr = () => new Date().toISOString().slice(0,10);
+const fmtDate = d => new Date(d+'T00:00:00').toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ============================================================
+   DATOS SEMILLA
+   ============================================================ */
+const DEFAULT_MENU = [
+  {id:uid(), name:'Sencilla Pecado', price:14000, cat:'Hamburguesas'},
+  {id:uid(), name:'Doble Tentación', price:19000, cat:'Hamburguesas'},
+  {id:uid(), name:'Costilla BBQ', price:23000, cat:'Hamburguesas'},
+  {id:uid(), name:'Papas Pecaminosas', price:9000, cat:'Acompañantes'},
+  {id:uid(), name:'Aros de Cebolla', price:9500, cat:'Acompañantes'},
+  {id:uid(), name:'Limonada de Coco', price:7000, cat:'Bebidas'},
+  {id:uid(), name:'Gaseosa', price:5000, cat:'Bebidas'},
+];
+const DEFAULT_INVENTORY = [
+  {id:uid(), name:'Carne de res (lb)', qty:40, unit:'lb', min:10},
+  {id:uid(), name:'Pan de hamburguesa', qty:80, unit:'und', min:20},
+  {id:uid(), name:'Queso cheddar', qty:15, unit:'lb', min:5},
+  {id:uid(), name:'Papa criolla', qty:60, unit:'lb', min:15},
+  {id:uid(), name:'Gaseosa 400ml', qty:36, unit:'und', min:12},
+];
+
+/* Los datos de ejemplo (negocio "7 Pecados", menú e inventario) ya
+   los deja listos el servidor la primera vez que arranca. */
+
+/* ============================================================
+   ESTADO GLOBAL DE NAVEGACIÓN
+   ============================================================ */
+const S = {
+  view:'business-login',
+  businesses:[],
+  currentBizId:null,
+  currentBiz:null,
+  role:null,          // 'admin' | 'mesera' | 'cocina'
+  staffName:'',
+  data:{menu:[],inventory:[],orders:[],closures:[]},
+  tab:'mesas',
+  cart:[], // para pagina publica
+};
+
+function setView(v){ S.view = v; render(); }
+
+/* ============================================================
+   CARGA / GUARDADO DE DATOS DE NEGOCIO
+   ============================================================ */
+function orderPlace(o){
+  return o.type==='mesa' ? ('la mesa '+o.tableNum) : ('el domicilio de '+(o.customer?o.customer.name:''));
+}
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel(); // no acumular avisos atrasados uno sobre otro
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'es-CO';
+    u.rate = 1;
+    const voices = speechSynthesis.getVoices();
+    const esVoice = voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('es'));
+    if(esVoice) u.voice = esVoice;
+    speechSynthesis.speak(u);
+  }catch(e){ console.error('speech error', e); }
+}
+async function loadBizData(bizId){
+  const [menu, inventory, orders, closures] = await Promise.all([
+    sget('biz:'+bizId+':menu'),
+    sget('biz:'+bizId+':inventory'),
+    sget('biz:'+bizId+':orders'),
+    sget('biz:'+bizId+':closures'),
+  ]);
+  S.data.menu = menu || [];
+  S.data.inventory = inventory || [];
+  S.data.orders = orders || [];
+  S.data.closures = closures || [];
+}
+
+/* Refresca datos desde el almacenamiento compartido (para ver, casi al
+   instante, lo que hacen otras pantallas abiertas: mesera, cocina, admin) */
+async function refreshBizData(){
+  if(!S.currentBizId) return;
+  if(document.querySelector('.modal-back')) return; // no interrumpir un formulario abierto
+  const bizId = S.currentBizId;
+  const [orders, inventory, menu, closures] = await Promise.all([
+    sgetFresh('biz:'+bizId+':orders'),
+    sgetFresh('biz:'+bizId+':inventory'),
+    sgetFresh('biz:'+bizId+':menu'),
+    sgetFresh('biz:'+bizId+':closures'),
+  ]);
+  if(orders){
+    const oldById = {};
+    S.data.orders.forEach(o=>{ oldById[o.id]=o; });
+    orders.forEach(o=>{
+      const old = oldById[o.id];
+      if(!old){
+        // pedido nuevo que no existía en esta pantalla
+        if(o.status==='pendiente'){
+          if(o.type==='domicilio'){
+            if(['admin','cocina','mesera'].includes(S.role)) speak('Nuevo pedido a domicilio de '+(o.customer?o.customer.name:''));
+          }else if(S.role==='cocina' || S.role==='admin'){
+            speak('Entra pedido de '+orderPlace(o));
+          }
+        }
+      }else if(old.status!==o.status){
+        if(o.status==='preparacion' && (S.role==='mesera'||S.role==='admin')){
+          speak('Confirmado el pedido de '+orderPlace(o));
+        }
+        if(o.status==='listo' && (S.role==='mesera'||S.role==='admin')){
+          speak('El pedido de '+orderPlace(o)+' está listo para entregar');
+        }
+      }
+    });
+  }
+  const changed = JSON.stringify(orders) !== JSON.stringify(S.data.orders)
+                || JSON.stringify(inventory) !== JSON.stringify(S.data.inventory);
+  S.data.orders = orders || S.data.orders;
+  S.data.inventory = inventory || S.data.inventory;
+  S.data.menu = menu || S.data.menu;
+  S.data.closures = closures || S.data.closures;
+  if(changed && (S.view==='app' || S.view==='public-menu')){ render(); }
+}
+let __pollTimer=null;
+function startPolling(){
+  if(__pollTimer) return;
+  __pollTimer = setInterval(refreshBizData, 8000); // respaldo lento; el aviso normal llega por Socket.io al instante
+}
+async function saveOrders(){ await sset('biz:'+S.currentBizId+':orders', S.data.orders); }
+async function saveInventory(){ await sset('biz:'+S.currentBizId+':inventory', S.data.inventory); }
+async function saveClosures(){ await sset('biz:'+S.currentBizId+':closures', S.data.closures); }
+async function saveBusinesses(){ await sset('platform:businesses', S.businesses); }
+
+/* ============================================================
+   RENDER PRINCIPAL
+   ============================================================ */
+function render(){
+  const root = document.getElementById('app');
+  document.body.classList.toggle('mode-business', ['business-login','app','public-menu'].includes(S.view));
+  let html = '';
+  if(S.view==='platform-login') html = viewPlatformLogin();
+  else if(S.view==='platform-panel') html = viewPlatformPanel();
+  else if(S.view==='business-login') html = viewBusinessLogin();
+  else if(S.view==='app') html = viewApp();
+  else if(S.view==='public-menu') html = viewPublicMenu();
+  root.innerHTML = html;
+  bindEvents();
+}
+
+/* ============================================================
+   VISTA: LOGIN PLATAFORMA (SUPERADMIN)
+   ============================================================ */
+function viewPlatformLogin(){
+  return `
+  <div class="center-screen">
+    <div class="card" style="width:380px;">
+      <div class="plat-mark">
+        <div class="dot"></div>
+        <div><h1>Panel de plataforma</h1><span class="sub">Acceso del dueño del software</span></div>
+      </div>
+      <label>Usuario</label>
+      <input id="pu" placeholder="admin" value="admin">
+      <label>Clave</label>
+      <input id="pp" type="password" placeholder="••••">
+      <button class="btn-primary btn-block" style="margin-top:18px" id="doPlatLogin">Entrar al panel</button>
+      <div class="err" id="platErr"></div>
+      <div class="hint">Demo: usuario <b>admin</b>, clave <b>7777</b>.<br>
+      <button class="link" id="goBizLogin" style="margin-top:8px">Ir al acceso de un negocio →</button></div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   VISTA: PANEL PLATAFORMA
+   ============================================================ */
+function viewPlatformPanel(){
+  const rows = S.businesses.map(b=>`
+    <div class="row-card">
+      <div>
+        <b>${b.name}</b> <span class="tag ${b.status==='active'?'tag-active':'tag-suspended'}">${b.status==='active'?'Activo':'Suspendido'}</span>
+        <div class="meta">Dueño: ${b.owner} · Tel: ${b.phone} · Inicio: ${b.startDate}</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sm ${b.status==='active'?'btn-danger':'btn-ok'}" data-toggle="${b.id}">${b.status==='active'?'Suspender':'Activar'}</button>
+        <button class="btn-sm btn-ghost" data-openpublic="${b.id}">Página pública</button>
+      </div>
+    </div>`).join('') || `<div class="empty">Aún no hay negocios creados.</div>`;
+
+  return `
+  <div class="screen">
+    <div class="topbar">
+      <div class="plat-mark" style="margin:0;">
+        <div class="dot"></div>
+        <div><h1 style="font-size:16px;">Panel de plataforma</h1><span class="sub">Control de negocios clientes</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span class="who">${S.businesses.length} negocio(s)</span>
+        <button class="btn-ghost btn-sm" id="platLogout">Salir</button>
+      </div>
+    </div>
+    <div class="content">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 class="section-title" style="margin:0;">Negocios clientes</h2>
+        <button class="btn-primary btn-sm" id="newBizBtn">+ Nuevo negocio</button>
+      </div>
+      <div class="list">${rows}</div>
+    </div>
+  </div>`;
+}
+
+function newBizModal(){
+  return `
+  <div class="modal-back" id="newBizBack">
+    <div class="modal">
+      <h2 class="section-title">Crear cuenta de negocio</h2>
+      <label>Nombre del negocio</label><input id="nbName" placeholder="Ej: Brasas del Quindío">
+      <label>Nombre del dueño</label><input id="nbOwner" placeholder="Nombre completo">
+      <label>Teléfono</label><input id="nbPhone" placeholder="300 000 0000">
+      <label>Fecha de inicio del contrato</label><input id="nbDate" type="date" value="${todayStr()}">
+      <label>PIN de administrador (para borrar)</label><input id="nbPin" placeholder="4 dígitos" maxlength="6">
+      <div style="display:flex;gap:10px;margin-top:18px;">
+        <button class="btn-ghost btn-block" id="nbCancel">Cancelar</button>
+        <button class="btn-primary btn-block" id="nbSave">Crear negocio</button>
+      </div>
+      <div class="err" id="nbErr"></div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   VISTA: LOGIN DE NEGOCIO
+   ============================================================ */
+function viewBusinessLogin(){
+  const active = S.businesses.filter(b=>b.status==='active');
+  const opts = active.map(b=>`<option value="${b.id}">${b.name}</option>`).join('');
+  return `
+  <div class="center-screen">
+    <div class="card" style="width:400px;">
+      <div class="brand-mark">
+        <div class="flame"></div>
+        <div><h1>7 Pecados</h1><span class="sub">Sistema del negocio</span></div>
+      </div>
+      ${active.length===0?`<div class="empty">No hay negocios activos por ahora. Consulta con el dueño de la plataforma.</div>`:`
+      <label>Negocio</label>
+      <select id="bizSel">${opts}</select>
+      <label>Tu nombre</label>
+      <input id="staffName" placeholder="Ej: Laura">
+      <label>Rol</label>
+      <select id="roleSel">
+        <option value="admin">Administrador</option>
+        <option value="mesera">Mesera/o</option>
+        <option value="cocina">Cocina</option>
+      </select>
+      <button class="btn-primary btn-block" style="margin-top:18px" id="doBizLogin">Entrar</button>
+      <div class="err" id="bizErr"></div>
+      `}
+      <div class="hint">
+        <button class="link" id="goPublic">Ver menú público / pedir a domicilio →</button><br>
+        <button class="link" id="backPlatform" style="margin-top:6px;opacity:.55;">Acceso del dueño de la plataforma</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   VISTA: APP DEL NEGOCIO
+   ============================================================ */
+function tabsForRole(role){
+  if(role==='admin') return [['mesas','Mesas'],['pedidos','Pedidos'],['comandas','Comandas'],['inventario','Inventario'],['caja','Caja'],['cuadre','Cuadre de caja']];
+  if(role==='mesera') return [['mesas','Mesas'],['pedidos','Pedidos']];
+  return [['comandas','Comandas'],['inventario','Inventario']]; // cocina
+}
+
+function viewApp(){
+  const tabs = tabsForRole(S.role);
+  if(!tabs.find(t=>t[0]===S.tab)) S.tab = tabs[0][0];
+  const tabsHtml = tabs.map(([k,l])=>`<div class="tab ${S.tab===k?'active':''}" data-tab="${k}">${l}</div>`).join('');
+
+  let body = '';
+  if(S.tab==='mesas') body = tabMesas();
+  else if(S.tab==='pedidos') body = tabPedidos();
+  else if(S.tab==='comandas') body = tabComandas();
+  else if(S.tab==='inventario') body = tabInventario();
+  else if(S.tab==='caja') body = tabCaja();
+  else if(S.tab==='cuadre') body = tabCuadre();
+
+  return `
+  <div class="screen">
+    <div class="topbar">
+      <div class="brand-mark" style="margin:0;">
+        <div class="flame" style="width:28px;height:28px;"></div>
+        <div><h1 style="font-size:18px;">${S.currentBiz.name}</h1><span class="sub">${roleLabel(S.role)} · ${S.staffName}</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <button class="btn-ghost btn-sm" id="appLogout">Salir</button>
+      </div>
+    </div>
+    <div class="tabs">${tabsHtml}</div>
+    <div class="content">${body}</div>
+  </div>
+  ${window.__modal||''}`;
+}
+function roleLabel(r){ return r==='admin'?'Administrador':r==='mesera'?'Mesera/o':'Cocina'; }
+
+function activeOrderForTable(n){
+  return S.data.orders.find(o=>o.type==='mesa' && o.tableNum===n && o.status!=='pagado');
+}
+function tabMesas(){
+  const count = S.currentBiz.tableCount||10;
+  let tiles='';
+  for(let i=1;i<=count;i++){
+    const o = activeOrderForTable(i);
+    const occ = !!o;
+    tiles += `<div class="table-tile ${occ?'occupied':'free'}" data-table="${i}">
+      <div class="num">Mesa ${i}</div>
+      <div class="status">${occ?'Ocupada · '+pillLabel(o.status):'Libre'}</div>
+      ${occ?`<div class="total">${money(orderTotal(o))}</div>`:''}
+    </div>`;
+  }
+  return `<h2 class="section-title">Salón</h2><div class="grid grid-tables">${tiles}</div>`;
+}
+
+function pillLabel(s){
+  return {pendiente:'Pendiente',preparacion:'En preparación',listo:'Listo',entregado:'Entregado',pagado:'Pagado'}[s]||s;
+}
+function orderTotal(o){ return o.items.reduce((a,i)=>a+i.price*i.qty,0); }
+
+function tabPedidos(){
+  const orders = [...S.data.orders].filter(o=>o.status!=='pagado').sort((a,b)=>b.createdAt-a.createdAt);
+  const rows = orders.map(o=>`
+    <div class="row-card">
+      <div>
+        <b>${o.type==='mesa'?'Mesa '+o.tableNum:'Domicilio · '+o.customer.name}</b>
+        <span class="pill pill-${o.status}">${pillLabel(o.status)}</span>
+        <div class="meta">${o.items.map(i=>i.qty+'x '+i.name).join(', ')} — ${money(orderTotal(o))}</div>
+        <div class="meta">Mesero: ${o.staff||'—'}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${o.status==='listo'?`<button class="btn-sm btn-ok" data-advance="${o.id}">Marcar entregado</button>`:''}
+        ${o.status==='entregado'?`<button class="btn-sm btn-primary" data-cobrar="${o.id}">Cobrar</button>`:''}
+        <button class="btn-sm btn-danger" data-delorder="${o.id}">Borrar</button>
+      </div>
+    </div>`).join('') || `<div class="empty">No hay pedidos activos.</div>`;
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h2 class="section-title" style="margin:0;">Pedidos activos</h2>
+      <button class="btn-primary btn-sm" id="newOrderBtn">+ Nuevo pedido</button>
+    </div>
+    <div class="list">${rows}</div>`;
+}
+
+function tabComandas(){
+  const orders = S.data.orders.filter(o=>['pendiente','preparacion'].includes(o.status)).sort((a,b)=>a.createdAt-b.createdAt);
+  const rows = orders.map(o=>`
+    <div class="row-card">
+      <div>
+        <b>${o.type==='mesa'?'Mesa '+o.tableNum:'Domicilio · '+o.customer.name}</b>
+        <span class="pill pill-${o.status}">${pillLabel(o.status)}</span>
+        <div class="meta">${o.items.map(i=>i.qty+'x '+i.name).join(', ')}</div>
+      </div>
+      <button class="btn-sm ${o.status==='pendiente'?'btn-warn':'btn-ok'}" data-kitchen="${o.id}">
+        ${o.status==='pendiente'?'Iniciar preparación':'Timbrar: Pedido listo'}
+      </button>
+    </div>`).join('') || `<div class="empty">No hay comandas pendientes. 🎉</div>`;
+  return `<h2 class="section-title">Comandas (orden de llegada)</h2><div class="list">${rows}</div>`;
+}
+
+function tabInventario(){
+  const rows = S.data.inventory.map(i=>`
+    <div class="row-card">
+      <div>
+        <b>${i.name}</b> ${i.qty<=i.min?'<span class="low">⚠ Bajo mínimo</span>':''}
+        <div class="meta">${i.qty} ${i.unit} disponibles · mínimo ${i.min} ${i.unit}</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sm btn-ghost" data-invminus="${i.id}">−</button>
+        <button class="btn-sm btn-ghost" data-invplus="${i.id}">+</button>
+        <button class="btn-sm btn-danger" data-invdel="${i.id}">Borrar</button>
+      </div>
+    </div>`).join('') || `<div class="empty">Sin insumos registrados.</div>`;
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h2 class="section-title" style="margin:0;">Inventario</h2>
+      <button class="btn-primary btn-sm" id="newInvBtn">+ Insumo</button>
+    </div>
+    <div class="list">${rows}</div>`;
+}
+
+function tabCaja(){
+  const pendientes = S.data.orders.filter(o=>o.status==='entregado');
+  const rows = pendientes.map(o=>`
+    <div class="row-card">
+      <div><b>${o.type==='mesa'?'Mesa '+o.tableNum:'Domicilio · '+o.customer.name}</b>
+      <div class="meta">${money(orderTotal(o))}</div></div>
+      <button class="btn-sm btn-primary" data-cobrar="${o.id}">Cobrar</button>
+    </div>`).join('') || `<div class="empty">No hay cuentas por cobrar en este momento.</div>`;
+  const pagadosHoy = S.data.orders.filter(o=>o.status==='pagado' && sameDay(o.paidAt,todayStr()));
+  const byMethod = {};
+  pagadosHoy.forEach(o=>{ byMethod[o.paymentMethod]=(byMethod[o.paymentMethod]||0)+orderTotal(o); });
+  const totHoy = pagadosHoy.reduce((a,o)=>a+orderTotal(o),0);
+  const methodBoxes = ['efectivo','nequi','davivienda','transferencia'].map(m=>
+    `<div class="stat-box"><div class="n">${money(byMethod[m]||0)}</div><div class="l">${m[0].toUpperCase()+m.slice(1)}</div></div>`).join('');
+  return `
+    <h2 class="section-title">Cuentas por cobrar</h2>
+    <div class="list" style="margin-bottom:26px;">${rows}</div>
+    <h2 class="section-title">Ventas de hoy por método</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:10px;">${methodBoxes}</div>
+    <div class="meta">Total del día: <b>${money(totHoy)}</b></div>`;
+}
+
+function sameDay(ts, dayStr){ if(!ts) return false; return new Date(ts).toISOString().slice(0,10)===dayStr; }
+
+function tabCuadre(){
+  const sel = S.cuadreDate || todayStr();
+  const pagados = S.data.orders.filter(o=>o.status==='pagado' && sameDay(o.paidAt, sel));
+  const byMethod = {};
+  pagados.forEach(o=>{ byMethod[o.paymentMethod]=(byMethod[o.paymentMethod]||0)+orderTotal(o); });
+  const total = pagados.reduce((a,o)=>a+orderTotal(o),0);
+  const already = S.data.closures.find(c=>c.date===sel);
+  const methodRows = ['efectivo','nequi','davivienda','transferencia'].map(m=>
+    `<div class="item-row"><span>${m[0].toUpperCase()+m.slice(1)}</span><b>${money(byMethod[m]||0)}</b></div>`).join('');
+  const histRows = [...S.data.closures].sort((a,b)=>b.date.localeCompare(a.date)).map(c=>
+    `<div class="row-card"><div><b>${fmtDate(c.date)}</b><div class="meta">Total: ${money(c.total)}</div></div>
+    <button class="btn-sm btn-ghost" data-exportclose="${c.date}">Descargar</button></div>`).join('') || `<div class="empty">Sin cierres registrados aún.</div>`;
+
+  return `
+    <h2 class="section-title">Cuadre de caja</h2>
+    <div class="card" style="max-width:480px;margin-bottom:26px;">
+      <label>Fecha</label>
+      <input type="date" id="cuadreDateInput" value="${sel}">
+      ${methodRows}
+      <div class="item-row" style="border-bottom:none;"><span><b>Total</b></span><b>${money(total)}</b></div>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button class="btn-ghost btn-block" data-exporttoday="${sel}">Descargar día</button>
+        <button class="btn-primary btn-block" id="closeDayBtn" ${already?'disabled':''}>${already?'Día ya cerrado':'Cerrar día'}</button>
+      </div>
+    </div>
+    <h2 class="section-title">Historial de cierres</h2>
+    <div class="list">${histRows}</div>`;
+}
+
+/* ============================================================
+   MODALES (pedido nuevo, insumo nuevo, PIN)
+   ============================================================ */
+function orderModal(){
+  const menu = S.data.menu;
+  const cart = S.cart;
+  const items = menu.map(m=>{
+    const inCart = cart.find(c=>c.id===m.id);
+    return `<div class="item-row">
+      <div>${m.name}<div class="meta">${money(m.price)}</div></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="qty-btn" data-cartminus="${m.id}">−</button>
+        <span>${inCart?inCart.qty:0}</span>
+        <button class="qty-btn" data-cartplus="${m.id}">+</button>
+      </div>
+    </div>`;
+  }).join('');
+  const total = cart.reduce((a,i)=>a+i.price*i.qty,0);
+  const isMesaTab = S.tab==='mesas';
+  return `
+  <div class="modal-back" id="orderModalBack">
+    <div class="modal">
+      <h2 class="section-title">Nuevo pedido</h2>
+      <label>Tipo</label>
+      <select id="orderType">
+        <option value="mesa" ${isMesaTab?'selected':''}>Para mesa</option>
+        <option value="domicilio">Domicilio</option>
+      </select>
+      <div id="mesaField"><label>Número de mesa</label><input id="orderTable" type="number" min="1" max="${S.currentBiz.tableCount||10}" value="${S.selectedTable||1}"></div>
+      <div id="domFields" style="display:none;">
+        <label>Nombre del cliente</label><input id="domName">
+        <label>Dirección</label><input id="domAddr">
+        <label>Teléfono</label><input id="domPhone">
+        <label>Forma de pago prevista</label>
+        <select id="domPay"><option value="efectivo">Efectivo</option><option value="nequi">Nequi</option><option value="cuenta_ahorros">Cuenta de ahorros</option><option value="cuenta_corriente">Cuenta corriente</option><option value="tarjeta">Tarjeta</option></select>
+      </div>
+      <label style="margin-top:16px;">Productos</label>
+      <div>${items}</div>
+      <div class="item-row" style="border-bottom:none;"><b>Total</b><b>${money(total)}</b></div>
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button class="btn-ghost btn-block" id="orderCancel">Cancelar</button>
+        <button class="btn-primary btn-block" id="orderConfirm">Crear pedido</button>
+      </div>
+      <div class="err" id="orderErr"></div>
+    </div>
+  </div>`;
+}
+
+function invModal(){
+  return `
+  <div class="modal-back" id="invModalBack">
+    <div class="modal">
+      <h2 class="section-title">Nuevo insumo</h2>
+      <label>Nombre</label><input id="invName" placeholder="Ej: Tomate (lb)">
+      <label>Cantidad inicial</label><input id="invQty" type="number" value="10">
+      <label>Unidad</label><input id="invUnit" placeholder="lb, und, kg...">
+      <label>Mínimo de alerta</label><input id="invMin" type="number" value="5">
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button class="btn-ghost btn-block" id="invCancel">Cancelar</button>
+        <button class="btn-primary btn-block" id="invSave">Guardar</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function pinModal(actionLabel){
+  return `
+  <div class="modal-back" id="pinModalBack">
+    <div class="modal" style="max-width:320px;">
+      <h2 class="section-title">Código de administrador</h2>
+      <p class="meta">Para: ${actionLabel}</p>
+      <input id="pinInput" type="password" placeholder="PIN" maxlength="6">
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button class="btn-ghost btn-block" id="pinCancel">Cancelar</button>
+        <button class="btn-danger btn-block" id="pinConfirm">Confirmar</button>
+      </div>
+      <div class="err" id="pinErr"></div>
+    </div>
+  </div>`;
+}
+
+function payModal(orderId){
+  return `
+  <div class="modal-back" id="payModalBack">
+    <div class="modal" style="max-width:340px;">
+      <h2 class="section-title">Registrar pago</h2>
+      <label>Método de pago</label>
+      <div class="pay-grid">
+        <button class="btn-ghost" data-paymethod="efectivo">Efectivo</button>
+        <button class="btn-ghost" data-paymethod="nequi">Nequi</button>
+        <button class="btn-ghost" data-paymethod="davivienda">Davivienda</button>
+        <button class="btn-ghost" data-paymethod="transferencia">Otra transferencia</button>
+      </div>
+      <button class="btn-ghost btn-block" style="margin-top:16px;" id="payCancel">Cancelar</button>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   VISTA: PÁGINA PÚBLICA (sin login)
+   ============================================================ */
+function viewPublicMenu(){
+  const biz = S.currentBiz;
+  const menu = S.data.menu;
+  const cats = [...new Set(menu.map(m=>m.cat))];
+  const cart = S.cart;
+  const total = cart.reduce((a,i)=>a+i.price*i.qty,0);
+  const menuHtml = cats.map(c=>`
+    <h2 class="section-title" style="margin-top:22px;">${c}</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+      ${menu.filter(m=>m.cat===c).map(m=>{
+        const inCart = cart.find(x=>x.id===m.id);
+        return `<div class="menu-card">
+          <div><b>${m.name}</b><div class="meta">${money(m.price)}</div></div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="qty-btn" data-cartminus="${m.id}">−</button>
+            <span>${inCart?inCart.qty:0}</span>
+            <button class="qty-btn" data-cartplus="${m.id}">+</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`).join('');
+
+  return `
+  <div class="screen">
+    <div class="topbar">
+      <div class="brand-mark" style="margin:0;">
+        <div class="flame" style="width:28px;height:28px;"></div>
+        <div><h1 style="font-size:18px;">${biz?biz.name:'Menú'}</h1><span class="sub">Pide a domicilio, sin registrarte</span></div>
+      </div>
+      <button class="btn-ghost btn-sm" id="exitPublic">Salir</button>
+    </div>
+    <div class="content" style="max-width:760px;">
+      ${menuHtml}
+      <div class="card" style="margin-top:26px;">
+        <h2 class="section-title">Tu pedido</h2>
+        ${cart.length===0?'<div class="empty">Aún no has agregado productos.</div>':cart.map(i=>`<div class="item-row"><span>${i.qty}x ${i.name}</span><b>${money(i.price*i.qty)}</b></div>`).join('')}
+        <div class="item-row" style="border-bottom:none;"><b>Total</b><b>${money(total)}</b></div>
+        <label>Nombre</label><input id="pubName">
+        <label>Dirección</label><input id="pubAddr">
+        <label>Teléfono</label><input id="pubPhone">
+        <label>Forma de pago</label>
+        <select id="pubPay"><option value="efectivo">Efectivo</option><option value="nequi">Nequi</option><option value="cuenta_ahorros">Cuenta de ahorros</option><option value="cuenta_corriente">Cuenta corriente</option><option value="tarjeta">Tarjeta</option></select>
+        <button class="btn-primary btn-block" style="margin-top:16px;" id="pubSubmit">Enviar pedido</button>
+        <div class="err" id="pubErr"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   EVENTOS
+   ============================================================ */
+function bindEvents(){
+  const $ = s=>document.querySelector(s);
+  const $$ = s=>document.querySelectorAll(s);
+
+  // --- platform login
+  const doPlatLogin = $('#doPlatLogin');
+  if(doPlatLogin) doPlatLogin.onclick = ()=>{
+    const u = $('#pu').value.trim(), p = $('#pp').value.trim();
+    if(u==='admin' && p==='7777'){ setView('platform-panel'); }
+    else $('#platErr').textContent = 'Usuario o clave incorrectos.';
+  };
+  const goBizLogin = $('#goBizLogin');
+  if(goBizLogin) goBizLogin.onclick = ()=>setView('business-login');
+
+  // --- platform panel
+  const platLogout = $('#platLogout');
+  if(platLogout) platLogout.onclick = ()=>setView('platform-login');
+  const newBizBtn = $('#newBizBtn');
+  if(newBizBtn) newBizBtn.onclick = ()=>{ document.body.insertAdjacentHTML('beforeend', newBizModal()); bindModalEvents(); };
+  $$('[data-toggle]').forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.toggle;
+    const biz=S.businesses.find(x=>x.id===id);
+    biz.status = biz.status==='active'?'suspended':'active';
+    await saveBusinesses(); toast(biz.status==='active'?'Negocio activado':'Negocio suspendido'); render();
+  });
+  $$('[data-openpublic]').forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.openpublic;
+    S.currentBizId=id; S.currentBiz=S.businesses.find(x=>x.id===id);
+    await loadBizData(id); S.cart=[]; startPolling(); setView('public-menu');
+  });
+
+  // --- business login
+  const backPlatform = $('#backPlatform');
+  if(backPlatform) backPlatform.onclick = ()=>setView('platform-login');
+  const goPublic = $('#goPublic');
+  if(goPublic) goPublic.onclick = async ()=>{
+    const active = S.businesses.filter(b=>b.status==='active');
+    if(active.length===0){ return; }
+    S.currentBizId = active[0].id; S.currentBiz = active[0];
+    await loadBizData(S.currentBizId); S.cart=[]; startPolling(); setView('public-menu');
+  };
+  const doBizLogin = $('#doBizLogin');
+  if(doBizLogin) doBizLogin.onclick = async ()=>{
+    const id = $('#bizSel').value, name = $('#staffName').value.trim(), role=$('#roleSel').value;
+    if(!name){ $('#bizErr').textContent='Escribe tu nombre.'; return; }
+    S.currentBizId=id; S.currentBiz=S.businesses.find(x=>x.id===id);
+    S.role=role; S.staffName=name;
+    await loadBizData(id);
+    S.tab = tabsForRole(role)[0][0];
+    startPolling();
+    setView('app');
+  };
+
+  // --- app topbar
+  const appLogout = $('#appLogout');
+  if(appLogout) appLogout.onclick = ()=>{ S.role=null; S.staffName=''; setView('business-login'); };
+  $$('[data-tab]').forEach(t=>t.onclick=()=>{ S.tab=t.dataset.tab; render(); });
+
+  // --- mesas
+  $$('[data-table]').forEach(t=>t.onclick=()=>{
+    const n = Number(t.dataset.table);
+    const existing = activeOrderForTable(n);
+    if(existing){ S.tab='pedidos'; render(); return; }
+    S.selectedTable = n; S.cart=[];
+    document.body.insertAdjacentHTML('beforeend', orderModal());
+    bindModalEvents();
+  });
+
+  // --- pedidos
+  const newOrderBtn = $('#newOrderBtn');
+  if(newOrderBtn) newOrderBtn.onclick = ()=>{ S.cart=[]; document.body.insertAdjacentHTML('beforeend', orderModal()); bindModalEvents(); };
+  $$('[data-advance]').forEach(b=>b.onclick=async()=>{
+    const o=S.data.orders.find(x=>x.id===b.dataset.advance); o.status='entregado';
+    await saveOrders(); toast('Pedido entregado'); render();
+  });
+  $$('[data-cobrar]').forEach(b=>b.onclick=()=>{
+    document.body.insertAdjacentHTML('beforeend', payModal(b.dataset.cobrar));
+    bindModalEvents(b.dataset.cobrar);
+  });
+  $$('[data-delorder]').forEach(b=>b.onclick=()=>{
+    askPin('Borrar pedido', async ()=>{
+      S.data.orders = S.data.orders.filter(o=>o.id!==b.dataset.delorder);
+      await saveOrders(); toast('Pedido borrado'); render();
+    });
+  });
+
+  // --- comandas
+  $$('[data-kitchen]').forEach(b=>b.onclick=async()=>{
+    const o=S.data.orders.find(x=>x.id===b.dataset.kitchen);
+    o.status = o.status==='pendiente' ? 'preparacion' : 'listo';
+    await saveOrders();
+    toast(o.status==='listo' ? '🔔 Mesera notificada: pedido listo' : 'En preparación');
+    render();
+  });
+
+  // --- inventario
+  const newInvBtn = $('#newInvBtn');
+  if(newInvBtn) newInvBtn.onclick = ()=>{ document.body.insertAdjacentHTML('beforeend', invModal()); bindModalEvents(); };
+  $$('[data-invplus]').forEach(b=>b.onclick=async()=>{
+    const i=S.data.inventory.find(x=>x.id===b.dataset.invplus); i.qty++; await saveInventory(); render();
+  });
+  $$('[data-invminus]').forEach(b=>b.onclick=async()=>{
+    const i=S.data.inventory.find(x=>x.id===b.dataset.invminus); i.qty=Math.max(0,i.qty-1); await saveInventory(); render();
+  });
+  $$('[data-invdel]').forEach(b=>b.onclick=()=>{
+    askPin('Borrar insumo', async ()=>{
+      S.data.inventory = S.data.inventory.filter(i=>i.id!==b.dataset.invdel);
+      await saveInventory(); toast('Insumo borrado'); render();
+    });
+  });
+
+  // --- cuadre
+  const cuadreDateInput = $('#cuadreDateInput');
+  if(cuadreDateInput) cuadreDateInput.onchange = ()=>{ S.cuadreDate = cuadreDateInput.value; render(); };
+  const closeDayBtn = $('#closeDayBtn');
+  if(closeDayBtn) closeDayBtn.onclick = async ()=>{
+    const sel = S.cuadreDate || todayStr();
+    const pagados = S.data.orders.filter(o=>o.status==='pagado' && sameDay(o.paidAt, sel));
+    const total = pagados.reduce((a,o)=>a+orderTotal(o),0);
+    S.data.closures.push({date:sel, total, count:pagados.length});
+    await saveClosures(); toast('Día cerrado y guardado'); render();
+  };
+  $$('[data-exporttoday]').forEach(b=>b.onclick=()=>exportDay(b.dataset.exporttoday));
+  $$('[data-exportclose]').forEach(b=>b.onclick=()=>exportDay(b.dataset.exportclose));
+
+  // --- public menu
+  const exitPublic = $('#exitPublic');
+  if(exitPublic) exitPublic.onclick = ()=>setView('business-login');
+  $$('[data-cartplus]').forEach(b=>b.onclick=()=>{ cartAdjust(b.dataset.cartplus, 1); });
+  $$('[data-cartminus]').forEach(b=>b.onclick=()=>{ cartAdjust(b.dataset.cartminus, -1); });
+  const pubSubmit = $('#pubSubmit');
+  if(pubSubmit) pubSubmit.onclick = async ()=>{
+    const name=$('#pubName').value.trim(), addr=$('#pubAddr').value.trim(), phone=$('#pubPhone').value.trim();
+    if(S.cart.length===0){ $('#pubErr').textContent='Agrega al menos un producto.'; return; }
+    if(!name||!addr||!phone){ $('#pubErr').textContent='Completa nombre, dirección y teléfono.'; return; }
+    S.data.orders.push({
+      id:uid(), type:'domicilio', status:'pendiente', createdAt:Date.now(),
+      customer:{name,addr,phone}, paymentMethod:$('#pubPay').value,
+      items:S.cart.map(c=>({id:c.id,name:c.name,price:c.price,qty:c.qty})), staff:'Pedido en línea'
+    });
+    await saveOrders(); S.cart=[];
+    $('#pubErr').style.color='var(--ok)'; $('#pubErr').textContent='¡Pedido enviado! El negocio lo verá en Comandas.';
+    setTimeout(()=>render(), 1200);
+  };
+
+  bindModalEvents();
+}
+
+function cartAdjust(id, delta){
+  const menu = S.data.menu;
+  const item = menu.find(m=>m.id===id);
+  let entry = S.cart.find(c=>c.id===id);
+  if(!entry && delta>0){ entry={id:item.id,name:item.name,price:item.price,qty:0}; S.cart.push(entry); }
+  if(entry){
+    entry.qty = Math.max(0, entry.qty+delta);
+    S.cart = S.cart.filter(c=>c.qty>0);
+  }
+  render();
+}
+
+function askPin(label, onOk){
+  document.body.insertAdjacentHTML('beforeend', pinModal(label));
+  const back = document.getElementById('pinModalBack');
+  back.querySelector('#pinCancel').onclick=()=>back.remove();
+  back.querySelector('#pinConfirm').onclick=()=>{
+    const val = back.querySelector('#pinInput').value;
+    if(val === S.currentBiz.pin){ back.remove(); onOk(); }
+    else back.querySelector('#pinErr').textContent='PIN incorrecto.';
+  };
+}
+
+function exportDay(dateStr){
+  const pagados = S.data.orders.filter(o=>o.status==='pagado' && sameDay(o.paidAt, dateStr));
+  const data = {
+    negocio:S.currentBiz.name, fecha:dateStr,
+    total: pagados.reduce((a,o)=>a+orderTotal(o),0),
+    ventas: pagados.map(o=>({tipo:o.type,total:orderTotal(o),metodo:o.paymentMethod,items:o.items}))
+  };
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download = `cuadre-${S.currentBiz.name.replace(/\s+/g,'_')}-${dateStr}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  toast('Archivo descargado');
+}
+
+function bindModalEvents(){
+  // nuevo negocio
+  const nbBack = document.getElementById('newBizBack');
+  if(nbBack){
+    nbBack.querySelector('#nbCancel').onclick=()=>nbBack.remove();
+    nbBack.querySelector('#nbSave').onclick=async()=>{
+      const name=document.getElementById('nbName').value.trim();
+      const owner=document.getElementById('nbOwner').value.trim();
+      const phone=document.getElementById('nbPhone').value.trim();
+      const date=document.getElementById('nbDate').value;
+      const pin=document.getElementById('nbPin').value.trim()||'1234';
+      if(!name||!owner){ document.getElementById('nbErr').textContent='Escribe al menos el nombre y el dueño.'; return; }
+      const id=uid();
+      S.businesses.push({id,name,owner,phone,startDate:date,status:'active',pin,tableCount:10});
+      await saveBusinesses();
+      await sset('biz:'+id+':menu', DEFAULT_MENU.map(m=>({...m,id:uid()})));
+      await sset('biz:'+id+':inventory', DEFAULT_INVENTORY.map(m=>({...m,id:uid()})));
+      await sset('biz:'+id+':orders', []);
+      await sset('biz:'+id+':closures', []);
+      nbBack.remove(); toast('Negocio creado'); render();
+    };
+  }
+  // pedido nuevo
+  const omBack = document.getElementById('orderModalBack');
+  if(omBack){
+    const typeSel = omBack.querySelector('#orderType');
+    const syncType = ()=>{
+      const isMesa = typeSel.value==='mesa';
+      omBack.querySelector('#mesaField').style.display = isMesa?'block':'none';
+      omBack.querySelector('#domFields').style.display = isMesa?'none':'block';
+    };
+    typeSel.onchange = syncType; syncType();
+    omBack.querySelectorAll('[data-cartplus]').forEach(b=>b.onclick=()=>{ cartAdjust(b.dataset.cartplus,1); reopenOrderModal(); });
+    omBack.querySelectorAll('[data-cartminus]').forEach(b=>b.onclick=()=>{ cartAdjust(b.dataset.cartminus,-1); reopenOrderModal(); });
+    omBack.querySelector('#orderCancel').onclick=()=>{ omBack.remove(); S.cart=[]; };
+    omBack.querySelector('#orderConfirm').onclick=async()=>{
+      if(S.cart.length===0){ omBack.querySelector('#orderErr').textContent='Agrega al menos un producto.'; return; }
+      const type = typeSel.value;
+      let order = {
+        id:uid(), type, status:'pendiente', createdAt:Date.now(),
+        items:S.cart.map(c=>({id:c.id,name:c.name,price:c.price,qty:c.qty})),
+        staff:S.staffName
+      };
+      if(type==='mesa'){
+        order.tableNum = Number(omBack.querySelector('#orderTable').value);
+      }else{
+        const name=omBack.querySelector('#domName').value.trim();
+        const addr=omBack.querySelector('#domAddr').value.trim();
+        const phone=omBack.querySelector('#domPhone').value.trim();
+        if(!name||!addr||!phone){ omBack.querySelector('#orderErr').textContent='Completa los datos del cliente.'; return; }
+        order.customer={name,addr,phone};
+        order.paymentMethod = omBack.querySelector('#domPay').value;
+      }
+      S.data.orders.push(order);
+      await saveOrders();
+      omBack.remove(); S.cart=[]; toast('Pedido enviado a comandas'); render();
+    };
+  }
+  // insumo nuevo
+  const invBack = document.getElementById('invModalBack');
+  if(invBack){
+    invBack.querySelector('#invCancel').onclick=()=>invBack.remove();
+    invBack.querySelector('#invSave').onclick=async()=>{
+      const name=document.getElementById('invName').value.trim();
+      if(!name) return;
+      S.data.inventory.push({id:uid(), name, qty:Number(document.getElementById('invQty').value)||0,
+        unit:document.getElementById('invUnit').value.trim()||'und', min:Number(document.getElementById('invMin').value)||0});
+      await saveInventory(); invBack.remove(); toast('Insumo agregado'); render();
+    };
+  }
+  // pago
+  const payBack = document.getElementById('payModalBack');
+  if(payBack){
+    payBack.querySelector('#payCancel').onclick=()=>payBack.remove();
+    payBack.querySelectorAll('[data-paymethod]').forEach(b=>b.onclick=async()=>{
+      const orderId = payBack.dataset.orderId;
+      const o = S.data.orders.find(x=>x.id===orderId);
+      o.status='pagado'; o.paymentMethod=b.dataset.paymethod; o.paidAt=Date.now();
+      await saveOrders(); payBack.remove(); toast('Cobro registrado'); render();
+    });
+  }
+}
+function reopenOrderModal(){
+  const old = document.getElementById('orderModalBack');
+  if(old) old.remove();
+  document.body.insertAdjacentHTML('beforeend', orderModal());
+  bindModalEvents();
+}
+
+/* fix: attach orderId to pay modal before binding */
+const _origInsert = Element.prototype.insertAdjacentHTML;
+
+/* ============================================================
+   TIEMPO REAL (Socket.io) — así llega el aviso al instante,
+   sin esperar el sondeo cada rato
+   ============================================================ */
+const socket = io();
+socket.on('kv:update', ({key})=>{
+  if(S.view==='platform-panel' && key==='platform:businesses'){
+    sgetFresh('platform:businesses').then(b=>{ S.businesses = b||[]; render(); });
+    return;
+  }
+  if(!S.currentBizId) return;
+  const prefix = 'biz:'+S.currentBizId+':';
+  if(key.indexOf(prefix)===0 || key==='platform:businesses'){
+    refreshBizData();
+  }
+});
+
+/* ============================================================
+   INICIO
+   ============================================================ */
+(async function init(){
+  S.businesses = await sget('platform:businesses') || [];
+  render();
+})();
+
+// patch payModal open to store order id
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-cobrar]');
+  if(t){
+    setTimeout(()=>{
+      const pm = document.getElementById('payModalBack');
+      if(pm) pm.dataset.orderId = t.dataset.cobrar;
+    },0);
+  }
+});
+</script>
+</body>
+</html>
